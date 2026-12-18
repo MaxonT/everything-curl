@@ -57,6 +57,20 @@ The URL passed to this option *must* be using https:// and it is generally
 recommended that you have HTTP/2 support enabled so that libcurl can perform
 multiple DoH requests multiplexed over the connection to the DoH server.
 
+## HTTPS DNS records
+
+With experimental HTTPS resource record support enabled in the build, curl can
+query DNS for information about an HTTPS service in addition to its A and AAAA
+addresses. The record can advertise ALPN protocols and an ECH configuration;
+curl uses the latter when ECH is enabled. The `HTTPSRR` feature in `curl -V`
+shows whether the build supports these records.
+
+curl currently uses one HTTPS record per hostname. It does not use the record's
+port, target name, or IP address hints, so a hostname still needs an A or AAAA
+record. Without c-ares, HTTPS record lookups are limited to DNS over HTTPS.
+See the [HTTPS RR documentation](https://github.com/curl/curl/blob/master/docs/HTTPSRR.md)
+for build options and current limitations.
+
 ## Caching
 
 When a name has been resolved, the result is stored in libcurl's in-memory
