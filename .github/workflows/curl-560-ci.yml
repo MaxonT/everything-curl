@@ -14,5 +14,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y pandoc zip
       - name: Check Markdown
         run: make mdcheck
+      - name: Resolve existing book image paths
+        run: |
+          ln -s project/contributors-over-time.svg contributors-over-time.svg
+          ln -s project/authors.svg authors.svg
       - name: Build HTML
         run: make html
